@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Next Premium Tube | সাশ্রয়ী প্রিমিয়াম সার্ভিস</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background: #080c1a;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== PRELOADER ===== */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #080c1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-spinner {
+      width: 60px;
+      height: 60px;
+      border: 3px solid rgba(0, 255, 170, 0.1);
+      border-top-color: #00ffaa;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: rgba(8, 12, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 255, 170, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 12px 8%;
+      background: rgba(8, 12, 26, 0.95);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffaa, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: #fff;
+      -webkit-text-fill-color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #aac8e8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00ffaa, #00d4ff);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(105deg, #00e676, #00ffaa);
+      color: #080c1a !important;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.05);
+      color: #080c1a !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 160px 8% 100px;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .hero-bg .orb:nth-child(1) {
+      width: 500px;
+      height: 500px;
+      background: #00ffaa;
+      top: -20%;
+      right: -10%;
+      animation-delay: 0s;
+    }
+
+    .hero-bg .orb:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      background: #0066ff;
+      bottom: -30%;
+      left: -10%;
+      animation-delay: -7s;
+      opacity: 0.3;
+    }
+
+    .hero-bg .orb:nth-child(3) {
+      width: 300px;
+      height: 300px;
+      background: #ff6bff;
+      top: 40%;
+      left: 40%;
+      animation-delay: -14s;
+      opacity: 0.15;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.1); }
+      66% { transform: translate(-20px, 30px) scale(0.9); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0, 255, 170, 0.12);
+      border: 1px solid rgba(0, 255, 170, 0.25);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #00ffaa;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, #00ffaa, #00d4ff, #7b61ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #8ab4d6;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 38px;
+      background: linear-gradient(105deg, #00e676, #00ffaa);
+      color: #080c1a;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 20px 40px -12px rgba(0, 255, 170, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 28px 50px -12px rgba(0, 255, 170, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 38px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #c3e0ff;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+      border-color: rgba(0, 255, 170, 0.3);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 50px;
+      margin-top: 50px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-stats .stat-item .number {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero-stats .stat-item .number .accent {
+      color: #00ffaa;
+    }
+
+    .hero-stats .stat-item .label {
+      font-size: 14px;
+      color: #6a8aaa;
+      margin-top: 4px;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: 100px 8%;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(0, 255, 170, 0.1);
+      color: #00ffaa;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .section-title .highlight {
+      background: linear-gradient(135deg, #00ffaa, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      color: #8ab4d6;
+      font-size: 18px;
+      margin-top: 12px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      padding: 32px 28px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0, 255, 170, 0.03), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 255, 170, 0.2);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    .service-card .card-glow {
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 255, 170, 0.05), transparent);
+      pointer-events: none;
+    }
+
+    .service-card .card-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .service-card .card-sub {
+      color: #6a8aaa;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .service-card .price-tag {
+      display: inline-block;
+      background: linear-gradient(105deg, #00e676, #00ffaa);
+      color: #080c1a;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .service-card .features {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .service-card .features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #b0cce8;
+      padding: 4px 0;
+    }
+
+    .service-card .features li i {
+      color: #00ffaa;
+      font-size: 12px;
+      width: 18px;
+    }
+
+    .service-card .badge {
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .badge-hot {
+      background: rgba(255, 100, 50, 0.2);
+      border: 1px solid rgba(255, 100, 50, 0.3);
+      color: #ff8844;
+    }
+
+    .badge-limited {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      color: #ffd700;
+    }
+
+    .badge-premium {
+      background: rgba(123, 97, 255, 0.15);
+      border: 1px solid rgba(123, 97, 255, 0.25);
+      color: #a78bff;
+    }
+
+    .badge-special {
+      background: rgba(255, 107, 255, 0.15);
+      border: 1px solid rgba(255, 107, 255, 0.25);
+      color: #ff7bff;
+    }
+
+    .service-card .card-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .service-card.expanded .card-expand {
+      max-height: 500px;
+    }
+
+    .service-card .expand-btn {
+      margin-top: 18px;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 20px;
+      border-radius: 30px;
+      color: #8ab4d6;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+    }
+
+    .service-card .expand-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(0, 255, 170, 0.3);
+      color: #fff;
+    }
+
+    .service-card .discount-note {
+      font-size: 12px;
+      color: #00ffaa;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    /* ===== WHY US ===== */
+    .why-section {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 48px;
+      padding: 60px 50px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: 0.3s;
+    }
+
+    .why-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(0, 255, 170, 0.1);
+    }
+
+    .why-item .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .why-item p {
+      color: #6a8aaa;
+      font-size: 14px;
+    }
+
+    .why-stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 50px 0 20px;
+      padding: 30px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .why-stats .stat {
+      text-align: center;
+    }
+
+    .why-stats .stat .num {
+      font-size: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffaa, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .why-stats .stat .lbl {
+      color: #6a8aaa;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .official-note {
+      text-align: center;
+      margin-top: 30px;
+      padding: 16px;
+      background: rgba(0, 255, 170, 0.04);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 255, 170, 0.08);
+      color: #8ab4d6;
+      font-size: 15px;
+    }
+
+    .official-note i {
+      color: #00ffaa;
+      margin-right: 8px;
+    }
+
+    /* ===== SOCIAL ===== */
+    .social-section {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 48px;
+      padding: 60px 50px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .social-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(0, 255, 170, 0.15);
+    }
+
+    .social-card .s-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .social-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .social-card p {
+      font-size: 13px;
+      color: #6a8aaa;
+      margin-top: 4px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 48px;
+      padding: 60px 50px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 20px 28px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(0, 255, 170, 0.15);
+    }
+
+    .faq-item .q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 17px;
+      color: #e0f0ff;
+    }
+
+    .faq-item .q i {
+      transition: transform 0.3s ease;
+      color: #6a8aaa;
+    }
+
+    .faq-item.active .q i {
+      transform: rotate(180deg);
+      color: #00ffaa;
+    }
+
+    .faq-item .a {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      color: #8ab4d6;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .a {
+      max-height: 200px;
+      padding-top: 14px;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #00c571, #00f5a0);
+      border-radius: 48px;
+      padding: 70px 50px;
+      text-align: center;
+      color: #080c1a;
+    }
+
+    .cta-section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 30px;
+    }
+
+    .cta-section .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: #080c1a;
+      color: #00ffaa;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid #080c1a;
+    }
+
+    .cta-section .btn-dark:hover {
+      background: transparent;
+      color: #080c1a;
+      border-color: #080c1a;
+    }
+
+    .cta-section .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: transparent;
+      color: #080c1a;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid #080c1a;
+    }
+
+    .cta-section .btn-outline-dark:hover {
+      background: #080c1a;
+      color: #00ffaa;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 8% 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    footer p {
+      color: #4a6a8a;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #6a8aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #00ffaa;
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .hero h1 { font-size: 48px; }
+      .section-title { font-size: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(8, 12, 26, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        gap: 20px;
+        transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .hamburger {
+        display: flex;
+        z-index: 1001;
+      }
+
+      .hero { padding: 140px 5% 60px; }
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 17px; }
+      .hero-stats { gap: 30px; flex-wrap: wrap; }
+      .hero-stats .stat-item .number { font-size: 26px; }
+
+      section { padding: 60px 5%; }
+      .section-title { font-size: 30px; }
+
+      .why-section, .social-section, .faq-section {
+        padding: 30px 20px;
+        border-radius: 28px;
+      }
+
+      .cta-section {
+        padding: 40px 20px;
+        border-radius: 28px;
+      }
+      .cta-section h2 { font-size: 30px; }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-stats .stat .num { font-size: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 30px; }
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+      .cta-btns .btn-dark,
+      .cta-btns .btn-outline-dark {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-spinner"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">✦ Next<span>Premium</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">সার্ভিস</a></li>
+    <li><a href="#why">কেন আমরা</a></li>
+    <li><a href="#social">যোগাযোগ</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/8801721183569" class="nav-cta" target="_blank"><i class="fab fa-whatsapp"></i> অর্ডার</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ প্রিমিয়াম আনলিমিটেড</div>
+    <h1>বাজেটেই <span class="highlight">প্রিমিয়াম</span> ডিজিটাল লাইফ</h1>
+    <p>সাশ্রয়ী মূল্যে সব প্রিমিয়াম সার্ভিস — YouTube, Netflix, Google One, Meta Verification এবং আরও অনেক কিছু।</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/8801721183569" class="btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> এখনই অর্ডার করুন</a>
+      <!--<a href="https://wa.me/8801768274533" class="btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> এখনই অর্ডার করুন(Second Number)</a>-->
+      <a href="#services" class="btn-secondary"><i class="fas fa-arrow-right"></i> সার্ভিস দেখুন</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="number">১৫<small class="accent">K+</small></div>
+        <div class="label">সন্তুষ্ট গ্রাহক</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">২৪/৭</div>
+        <div class="label">সাপোর্ট</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">⚡৫-৭<small class="accent">ম </small></div>
+        <div class="label">সক্রিয়করণ সময়</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag">✦ আমাদের সার্ভিস</div>
+    <h2 class="section-title">প্রিমিয়াম <span class="highlight">সার্ভিস লাইনআপ</span></h2>
+    <p class="section-subtitle">সব সার্ভিস ১০০% অফিশিয়াল — কোন ক্র্যাক বা টুলস নয়</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- YT Premium -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">🎬</div>
+      <h3>YouTube Premium</h3>
+      <div class="card-sub">বিজ্ঞাপনমুক্ত অভিজ্ঞতা</div>
+      <div class="price-tag">মাত্র ৩০ টাকা / মাস</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> সকল ভিডিও বিজ্ঞাপনমুক্ত (Ad-Free) দেখুন</li>
+        <li><i class="fas fa-check-circle"></i> Background Play – স্ক্রিন অফ বা অন্য অ্যাপ ব্যবহার করলেও ভিডিও/গান চলবে</li>
+        <li><i class="fas fa-check-circle"></i> Offline Download – ভিডিও ডাউনলোড করে ইন্টারনেট ছাড়াই দেখুন</li>
+        <li><i class="fas fa-check-circle"></i> YouTube Music Premium অন্তর্ভুক্ত</li>
+        <li><i class="fas fa-check-circle"></i> উচ্চ মানের অডিও স্ট্রিমিংv</li>
+        <li><i class="fas fa-check-circle"></i> স্মার্ট টিভি, মোবাইল, ট্যাবলেট ও কম্পিউটারে ব্যবহারযোগ্য</li>
+        <li><i class="fas fa-check-circle"></i> একাউন্টের Watch History ও Playlist সিঙ্ক থাকে</li>
+
+      </ul>
+      <span class="badge badge-hot">🔥 সেরা অফার</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#8ab4d6; font-size:14px; margin-top:12px;">সব ডিভাইসে কাজ করে। অফিসিয়াল সাবস্ক্রিপশন।</p>
+      </div>
+    </div>
+
+    <!-- Netflix -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">🎥</div>
+      <h3>Netflix Premium</h3>
+      <div class="card-sub">4K HDR স্ট্রিমিং</div>
+      <div class="price-tag">পার্সোনাল : ১৫০৳| শেয়ার্ড:❌ </div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> 4K HDR স্ট্রিমিং</li>
+        <li><i class="fas fa-check-circle"></i>প্রিয় মুভি ও সিরিজ ডাউনলোড করে অফলাইনে দেখুন।</li>
+        <li><i class="fas fa-check-circle"></i>Netflix-এর এক্সক্লুসিভ Original Series ও Movies উপভোগ করুন</li>
+        <li><i class="fas fa-check-circle"></i>বিভিন্ন ভাষার Subtitle ও Dubbed Content দেখুন</li>
+        <li><i class="fas fa-check-circle"></i>নতুন মুভি ও সিরিজের জন্য Personalized Recommendations পান</li>
+        <li><i class="fas fa-check-circle"></i>মোবাইল, টিভি, ট্যাব ও কম্পিউটারে ব্যবহারযোগ্য</li>
+        <!--<li><i class="fas fa-check-circle"></i> ৪ ডিভাইস একসাথে</li>-->
+        <li><i class="fas fa-check-circle"></i> সব কন্টেন্ট আনলক</li>
+      </ul>
+      <span class="badge badge-limited">⚡ লিমিটেড অফার</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#ffaa77; font-size:13px; margin-top:10px;">📌 আইফোন + অ্যান্ড্রয়েড চলবে</p>
+      </div>
+    </div>
+
+    <!-- Prime Video -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">📺</div>
+      <h3>Prime Video</h3>
+      <div class="card-sub">এক্সক্লুসিভ অরিজিনাল</div>
+      <div class="price-tag">৬ মাস: ৪৫০ টাকা</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> মুভি, সিরিজ ও TV Show স্ট্রিমিং</li>
+        <li><i class="fas fa-check-circle"></i> Amazon Originals ও Exclusive Content অ্যাক্সেস</li>
+        <li><i class="fas fa-check-circle"></i> বিজ্ঞাপন ছাড়া অধিকাংশ কনটেন্ট উপভোগ</li>
+        <li><i class="fas fa-check-circle"></i> Offline Download সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> বিভিন্ন ভাষার Subtitle ও Audio Support</li>
+        <li><i class="fas fa-check-circle"></i> মোবাইল, ট্যাব, স্মার্ট টিভি, PC ও Web Browser সাপোর্ট</li>
+        <li><i class="fas fa-check-circle"></i> নতুন Movie ও Series নিয়মিত যুক্ত হয়</li>
+        <li><i class="fas fa-check-circle"></i> Hollywood, Bollywood, South Indian, Korean Drama ও International Content</li>
+      </ul>
+      <span class="badge badge-limited">⚡ লিমিটেড অফার</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#ffaa77; font-size:13px; margin-top:10px;">📌 আইফোন + অ্যান্ড্রয়েড চলবে</p>
+      </div>
+    </div>
+
+    <!-- Meta Verification -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">✓</div>
+      <h3>Meta Verification</h3>
+      <div class="card-sub">নীল টিক পান সাশ্রয়ী মূল্যে</div>
+      <span class="badge badge-premium">💎 প্রাইস জানতে WhatsApp-এ যোগাযোগ করুন</span>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> অফিসিয়াল ভেরিফাইড ব্যাজ (নীল টিক)</li>
+        <li><i class="fas fa-check-circle"></i> অ্যাকাউন্ট সুরক্ষার জন্য অতিরিক্ত নিরাপত্তা সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> সরাসরি Meta Support-এর সাথে যোগাযোগের সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> অ্যাকাউন্ট সমস্যার দ্রুত সমাধানের সুযোগ</li>
+        <li><i class="fas fa-check-circle"></i> ভেরিফাইড প্রোফাইলের জন্য বিশেষ স্টিকার ও ফিচার</li>
+        <li><i class="fas fa-check-circle"></i> কিছু ক্ষেত্রে বাড়তি Reach ও Visibility সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> একাউন্টের বিশ্বাসযোগ্যতা বৃদ্ধি</li>
+        <li><i class="fas fa-check-circle"></i> Facebook ও Instagram উভয়ের জন্য সাবস্ক্রিপশন অপশন (প্ল্যানভেদে)</li>
+        <li><i class="fas fa-check-circle"></i> সরাসরি Meta Support-এর সাথে যোগাযোগের সুবিধা</li>
+      </ul>
+      <span class="badge badge-premium">💎 কম দামে</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#8ab4d6; font-size:14px; margin-top:12px;">অফিশিয়াল মেটা ভেরিফিকেশন প্রক্রিয়া অনুসরণ করা হয়।</p>
+      </div>
+    </div>
+
+    <!-- Truecaller -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">📞</div>
+      <h3>Truecaller Premium</h3>
+      <div class="card-sub">নিজের নম্বরে প্রিমিয়াম</div>
+      <div class="price-tag">৭০ টাকা / মাস</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> Spam Call Block – স্প্যাম, ফ্রড ও অজানা নম্বর অটো ব্লক</li>
+        <li><i class="fas fa-check-circle"></i> Caller ID – কে কল দিচ্ছে তা নামসহ আগে থেকেই দেখায়</li>
+        <li><i class="fas fa-check-circle"></i> Number Search – যে কোনো নম্বর সার্চ করে বিস্তারিত জানা যায়</li>
+        <li><i class="fas fa-check-circle"></i> SMS Spam Filter – স্প্যাম SMS আলাদা করে ফিল্টার করে</li>
+        <li><i class="fas fa-check-circle"></i> Fraud Protection – স্ক্যাম ও ফেক কল থেকে সুরক্ষা</li>
+        <li><i class="fas fa-check-circle"></i> Auto Block List – নির্দিষ্ট ক্যাটাগরির কল অটো ব্লক</li>
+        <li><i class="fas fa-check-circle"></i> Profile Verification – নাম ও পরিচয় ভেরিফাই করে দেখায়</li>
+        <li><i class="fas fa-check-circle"></i> Call Statistics – কে কতবার কল দিয়েছে তার হিসাব</li>
+        <li><i class="fas fa-check-circle"></i> Backup & Sync – কন্টাক্ট ও সেটিংস ব্যাকআপ রাখা যায়</li>
+      </ul>
+      <span class="badge badge-limited">⚡ লিমিটেড অফার</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#ffaa77; font-size:13px; margin-top:10px;">📌 নিজের নম্বরে — লিমিটেড অফার</p>
+      </div>
+    </div>
+
+    <!-- Facebook Growth -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">📱</div>
+      <h3>Facebook Growth</h3>
+      <div class="card-sub">রিয়েল ফলোয়ার্স</div>
+      <div class="price-tag">১০০০ ফলোয়ার: ৭০ টাকা</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> রিয়েল ফলোয়ার্স</li>
+        <li><i class="fas fa-check-circle"></i> পোস্ট এনগেজমেন্ট</li>
+      </ul>
+      <span class="badge">🎯 ডিসকাউন্ট আছে</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#ffaa77; font-size:13px; margin-top:10px;">🎯 বাল্ক অর্ডারে ডিসকাউন্ট!</p>
+      </div>
+    </div>
+
+    <!-- CamScanner -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">📄</div>
+      <h3>CamScanner Pro</h3>
+      <div class="card-sub">PDF + OCR সলিউশন</div>
+      <div class="price-tag">৩ মাস: ৩৫০ টাকা</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> PDF + OCR</li>
+        <div class="card-sub">High Quality Scan – মোবাইল দিয়ে কাগজ স্ক্যান করে HD কোয়ালিটিতে PDF/JPG তৈরি</div>
+        <div class="card-sub">High Quality Scan – OCR (Text Recognition) – ছবির লেখা কপি করে এডিটেবল টেক্সটে রূপান্তর</div>
+        <div class="card-sub">High Quality Scan – PDF Edit & Merge – একাধিক পেজ একত্র করে PDF বানানো</div>
+        <div class="card-sub">High Quality Scan – Cloud Backup – Google Drive, Dropbox, OneDrive-এ সেভ করা যায়</div>
+        <div class="card-sub">High Quality Scan – No Watermark (Pro Version) – ক্লিন স্ক্যান ফাইল</div>
+        <li><i class="fas fa-check-circle"></i> No Ads (Pro Version) – বিজ্ঞাপন ছাড়া ব্যবহার</li>
+      </ul>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#8ab4d6; font-size:14px; margin-top:12px;">প্রফেশনাল ডকুমেন্ট স্ক্যানিং সলিউশন।</p>
+      </div>
+    </div>
+
+    <!-- Google One + Gemini -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">☁️</div>
+      <h3>Google One + Gemini Pro</h3>
+      <div class="card-sub">৫TB স্টোরেজ + অ্যাডভান্সড AI</div>
+      <div class="price-tag">ফ্যামিলি শেয়ার্ড: ৫৪৯৳ | ফুল: ৯৮৯৳</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> ৫TB স্টোরেজ</li>
+        <li><i class="fas fa-check-circle"></i> Extra Cloud Storage – Google Drive, Gmail ও Google Photos-এর জন্য বাড়তি স্টোরেজ</li>
+        <li><i class="fas fa-check-circle"></i> Automatic Backup – মোবাইল ডাটা, কন্টাক্ট, ছবি ও ভিডিও অটো ব্যাকআপ</li>
+        <li><i class="fas fa-check-circle"></i> Secure Storage – আপনার ডাটা Google-এর নিরাপদ ক্লাউডে সংরক্ষিত থাকে</li>
+        <li><i class="fas fa-check-circle"></i> Family Sharing – ৫ জন পর্যন্ত পরিবারের সাথে স্টোরেজ শেয়ার করা যায়</li>
+        <li><i class="fas fa-check-circle"></i> Google Photos Backup – অরিজিনাল কোয়ালিটিতে ছবি ও ভিডিও সেভ</li>
+        <li><i class="fas fa-check-circle"></i> Gemini 3 Pro + Deep Research</li>
+        <li><i class="fas fa-check-circle"></i> Veo ভিডিও জেনারেশন</li>
+      </ul>
+      <span class="badge badge-premium">🤖 অ্যাডভান্সড AI</span>
+      <div class="discount-note">🎁 নেটফ্লিক্স গ্রাহকদের ডিসকাউন্ট</div>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#ffaa77; font-size:13px; margin-top:10px;">📌 ১৮ মাস — ফ্যামিলি শেয়ার্ড</p>
+      </div>
+    </div>
+
+    <!-- Crunchyroll -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">🍥</div>
+      <h3>Crunchyroll Premium</h3>
+      <div class="card-sub">এনিমি লাভারদের জন্য</div>
+      <div class="price-tag">৬০ টাকা / ১ মাস</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> 🎌 Anime Streaming Platform – হাজারো Anime সিরিজ ও Movie দেখার সুযোগ</li>
+        <li><i class="fas fa-check-circle"></i> 📺 Simulcast Episodes – জাপানে রিলিজ হওয়ার খুব অল্প সময়ের মধ্যেই নতুন এপিসোড দেখা যায়</li>
+        <li><i class="fas fa-check-circle"></i> 🌍 Huge Anime Library – পুরোনো ও নতুন দুই ধরনের Anime কনটেন্ট</li>
+        <li><i class="fas fa-check-circle"></i> 🚫 Ad-Free (Premium) – বিজ্ঞাপন ছাড়া Anime দেখার সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> 🈳 Subtitles & Dubbed – জাপানি, ইংরেজি সহ বিভিন্ন ভাষায় সাবটাইটেল ও ডাব</li>
+        <li><i class="fas fa-check-circle"></i> ⚡ HD / Full HD Streaming – উচ্চ মানের ভিডিও কোয়ালিটি</li>
+        <li><i class="fas fa-check-circle"></i> 📱 Multi-Device Support – মোবাইল, ট্যাব, PC ও Smart TV-তে ব্যবহার</li>
+        <li><i class="fas fa-check-circle"></i> 👥 Multiple Profiles (some plans) – আলাদা ইউজার প্রোফাইল</li>
+        <li><i class="fas fa-check-circle"></i> 🎮 Manga Section (limited) – কিছু প্ল্যানে Manga পড়ার সুবিধা</li>
+        <li><i class="fas fa-check-circle"></i> 🔐 Safe & Legal Anime Platform – অফিসিয়াল লাইসেন্সড কনটেন্ট</li>
+        <li><i class="fas fa-check-circle"></i> 📶 No Interruptions (Premium) – ল্যাগ ও বিজ্ঞাপন কম</li>
+      </ul>
+      <span class="badge badge-special">🎌 এনিমি স্পেশাল</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#8ab4d6; font-size:14px; margin-top:12px;">সব জনপ্রিয় এনিমি সিরিজ আনলিমিটেড!</p>
+      </div>
+    </div>
+
+    <!-- Canva Pro -->
+    <div class="service-card">
+      <div class="card-glow"></div>
+      <div class="card-icon">🎨</div>
+      <h3>Canva Pro Premium</h3>
+      <div class="card-sub">ডিজাইনার ও কনটেন্ট ক্রিয়েটরদের জন্য</div>
+      <div class="price-tag">৯৯ টাকা / ৩ বছর</div>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> Premium Templates আনলিমিটেড</li>
+        <li><i class="fas fa-check-circle"></i> Premium Templates Access – হাজারো প্রিমিয়াম ডিজাইন টেমপ্লেট ব্যবহার করতে পারবেন</li>
+        <li><i class="fas fa-check-circle"></i> Background Remover – এক ক্লিকে ছবির ব্যাকগ্রাউন্ড রিমুভ</li>
+        <li><i class="fas fa-check-circle"></i> Brand Kit – নিজের ব্র্যান্ডের লোগো, কালার ও ফন্ট সেভ করে রাখা যায়</li>
+        <li><i class="fas fa-check-circle"></i> Brand Kit – নিজের ব্র্যান্ডের লোগো, কালার ও ফন্ট সেভ করে রাখা যায়</li>
+        <li><i class="fas fa-check-circle"></i> Premium Stock Photos & Videos – লক্ষ লক্ষ প্রিমিয়াম ছবি ও ভিডিও ব্যবহার</li>
+        <li><i class="fas fa-check-circle"></i> No Watermark – প্রো কনটেন্টে কোনো ওয়াটারমার্ক থাকে না</li>
+        <li><i class="fas fa-check-circle"></i> Version History – আগের ডিজাইন ভার্সন ফিরে পাওয়া যায়</li>
+        <li><i class="fas fa-check-circle"></i> রিপ্লেসমেন্ট গ্যারান্টি</li>
+      </ul>
+      <span class="badge badge-special">✅ ৩ বছরের রিপ্লেসমেন্ট গ্যারান্টি</span>
+      <button class="expand-btn" onclick="toggleCard(this)">আরও দেখুন ↓</button>
+      <div class="card-expand">
+        <p style="color:#8ab4d6; font-size:14px; margin-top:12px;">মাত্র <b>৯৯ টাকায় ৩ বছরের Canva Pro</b> সুবিধা। সমস্যার ক্ষেত্রে <b>রিপ্লেসমেন্ট গ্যারান্টি</b> প্রদান করা হবে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-section">
+    <div class="section-header">
+      <div class="section-tag">✦ কেন আমরা</div>
+      <h2 class="section-title">আমরা <span class="highlight">ভিন্ন</span> কেন?</h2>
+      <p class="section-subtitle">গুণগত মান, সাশ্রয়ী মূল্য এবং ২৪/৭ সাপোর্ট</p>
+    </div>
+
+    <div class="why-stats">
+      <div class="stat">
+        <div class="num">১৪.৭K+</div>
+        <div class="lbl">সন্তুষ্ট গ্রাহক</div>
+      </div>
+      <div class="stat">
+        <div class="num">২৪/৭</div>
+        <div class="lbl">সাপোর্ট</div>
+      </div>
+      <div class="stat">
+        <div class="num">⚡১-২মিনিট</div>
+        <div class="lbl">সক্রিয়করণ সময়</div>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="icon">⚡</div>
+        <h4>স্পিডি ডেলিভারি</h4>
+        <p>জরুরি অর্ডার ১-২ মিনিটে</p>
+      </div>
+      <div class="why-item">
+        <div class="icon">💰</div>
+        <h4>প্রাইস গ্যারান্টি</h4>
+        <p>বাজারে সেরা দাম</p>
+      </div>
+      <div class="why-item">
+        <div class="icon">🔄</div>
+        <h4>রিপ্লেসমেন্ট সাপোর্ট</h4>
+        <p>যেকোনো সমস্যায় প্রতিস্থাপন</p>
+      </div>
+      <div class="why-item">
+        <div class="icon">✅</div>
+        <h4>১০০% অফিসিয়াল</h4>
+        <p>কোনো ক্র্যাক ভার্সন নয়</p>
+      </div>
+    </div>
+
+    <div class="official-note">
+      <i class="fas fa-check-circle"></i> অফিশিয়াল অ্যাপসের সাবস্ক্রিপশন দেওয়া হয় — কোন ক্র্যাক বা টুলস ব্যবহার করা হয় না
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="social-section">
+    <div class="section-header">
+      <div class="section-tag">✦ সংযুক্ত থাকুন</div>
+      <h2 class="section-title">সোশ্যাল <span class="highlight">মিডিয়া</span></h2>
+      <p class="section-subtitle">আপডেট, অফার এবং কমিউনিটি পেতে ফলো করুন</p>
+    </div>
+
+    <div class="social-grid">
+      <a href="https://www.facebook.com/profile.php?id=61572164185057" target="_blank" class="social-card">
+        <div class="s-icon" style="color:#00ffcc;">📘</div>
+        <h4>Facebook</h4>
+        <p>আপডেট ও অফার</p>
+      </a>
+      <a href="https://www.instagram.com/nextpremiumtube/?hl=en" target="_blank" class="social-card">
+        <div class="s-icon" style="color:#ff87b2;">📸</div>
+        <h4>Instagram</h4>
+        <p>এক্সক্লুসিভ প্রচার</p>
+      </a>
+      <a href="https://chat.whatsapp.com/DwIYija1nfVKAh5rUq8XPM?mode=gi_t" target="_blank" class="social-card">
+        <div class="s-icon" style="color:#25d366;">💬</div>
+        <h4>WhatsApp গ্রুপ</h4>
+        <p>কমিউনিটি ও হট ডিল</p>
+      </a>
+      <a href="https://wa.me/8801721183569" target="_blank" class="social-card">
+        <div class="s-icon" style="color:#00ffcc;">🎧</div>
+        <h4>সেলস সাপোর্ট</h4>
+        <p>২৪/৭ চ্যাট করুন</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-section">
+    <div class="section-header">
+      <div class="section-tag">✦ জিজ্ঞাসা</div>
+      <h2 class="section-title">সাধারণ <span class="highlight">প্রশ্ন</span></h2>
+      <p class="section-subtitle">আমাদের সম্পর্কে আপনার যেকোনো প্রশ্নের উত্তর</p>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="q">
+        <span>অর্ডার প্রসেস কেমন?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="a">WhatsApp এ মেসেজ দিন, সার্ভিস নির্বাচন করুন, পেমেন্ট করুন ১-২ মিনিট মধ্যে অ্যাক্টিভেট করা হয়।</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="q">
+        <span>পেমেন্ট অপশন?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="a">bKash (Personal) এবং প্রয়োজনমতো অন্যান্য মোবাইল ব্যাংকিং।</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="q">
+        <span>অ্যাকাউন্ট নিরাপদ?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="a">১০০% অফিসিয়াল সাবস্ক্রিপশন, ক্র্যাক বা টুলস ব্যবহার করি না — নিরাপত্তা নিশ্চিত।</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="q">
+        <span>রিফান্ড পলিসি?</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="a">সার্ভিস সক্রিয় না হলে অথবা কোনো technical সমস্যায় ফুল রিফান্ড বা রিপ্লেসমেন্ট।</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-section">
+    <h2>🚀 আজই শুরু করুন প্রিমিয়াম জার্নি</h2>
+    <p>সীমিত সময়ের অফার, এখনই যোগাযোগ করুন</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/8801721183569" class="btn-dark" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp এ অর্ডার</a>
+      <a href="https://chat.whatsapp.com/Gpcgxhyy491Cg4kd9TBvCi" class="btn-outline-dark" target="_blank"><i class="fas fa-users"></i> গ্রুপে যুক্ত হন</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://wa.me/8801721183569">01768-274533</a>
+    <a href="https://wa.me/8801721183569">01721-183569</a>
+    <a href="https://www.facebook.com/profile.php?id=61572164185057">Facebook</a>
+    <a href="https://www.instagram.com/nextpremiumtube/">Instagram</a>
+  </div>
+  <p>© ২০২৬ Next Premium Tube — প্রিমিয়াম সার্ভিস সবখানে 🇧🇩</p>
+</footer>
+
+<script>
+  // PRELOADER
+  window.addEventListener('load', () => {
+    document.getElementById('preloader').classList.add('hidden');
+  });
+
+  // NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // CARD TOGGLE
+  window.toggleCard = function(btn) {
+    const card = btn.closest('.service-card');
+    if (card) {
+      card.classList.toggle('expanded');
+      btn.textContent = card.classList.contains('expanded') ? 'কম দেখুন ↑' : 'আরও দেখুন ↓';
+    }
+  };
+
+  // FAQ TOGGLE
+  window.toggleFaq = function(item) {
+    item.classList.toggle('active');
+  };
+
+  // Close expanded cards on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.service-card')) {
+      document.querySelectorAll('.service-card.expanded').forEach(card => {
+        card.classList.remove('expanded');
+        const btn = card.querySelector('.expand-btn');
+        if (btn) btn.textContent = 'আরও দেখুন ↓';
+      });
+    }
+  });
+</script>
+</body>
+</html>
